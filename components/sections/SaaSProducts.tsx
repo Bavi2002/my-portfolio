@@ -178,6 +178,7 @@ function getRelativeOffset(index: number, active: number, total: number): number
 export default function SaaSProducts() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const total = saasProducts.length;
 
   useEffect(() => {
@@ -218,7 +219,17 @@ export default function SaaSProducts() {
         </div>
 
         {/* 3D Straight Stacked Horizontal Deck (Zero Opacity/Glassiness, Scaled Depth) */}
-        <div className="relative w-full h-[610px] sm:h-[575px] md:h-[565px] lg:h-[565px] mb-4 sm:mb-6">
+        <div
+          className="relative w-full h-[610px] sm:h-[575px] md:h-[565px] lg:h-[565px] mb-4 sm:mb-6 touch-pan-y"
+          onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            if (touchStartX === null) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            if (dx < -40) goNext();
+            else if (dx > 40) goPrev();
+            setTouchStartX(null);
+          }}
+        >
           {/* Desktop / Tablet Side Cycle Arrows */}
           <button
             type="button"
