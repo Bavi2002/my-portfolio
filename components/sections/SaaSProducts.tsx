@@ -377,7 +377,7 @@ export default function SaaSProducts() {
                       {/* Title & Tagline */}
                       <div className="mb-2.5 sm:mb-3">
                         <h3
-                          className={`font-sans font-extrabold text-2xl sm:text-3xl tracking-tight ${
+                          className={`font-body font-bold text-2xl sm:text-3xl tracking-tight ${
                             isDark
                               ? isCenter
                                 ? "text-white"
@@ -386,7 +386,7 @@ export default function SaaSProducts() {
                               ? "text-ink"
                               : "text-zinc-600"
                           }`}
-                          style={{ letterSpacing: "-0.03em" }}
+                          style={{ letterSpacing: "-0.02em" }}
                         >
                           {p.name}
                         </h3>
