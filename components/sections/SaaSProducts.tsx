@@ -1,222 +1,340 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+export interface ProductAction {
+  label: string;
+  href: string;
+  variant: "primary" | "secondary";
+}
 
 export interface SaaSProduct {
   id: string;
   num: string;
   name: string;
-  shortName: string;
   tagline: string;
+  tag: string;
   category: string;
-  status: "Live" | "Building";
   statusBadge: string;
   simpleDescription: string;
   whatItDoes: string;
-  whoItIsFor: string;
   keyBenefit: string;
   stack: string[];
-  liveUrl: string | null;
-  color: string;
+  actions: ProductAction[];
   theme: "light" | "dark";
 }
 
 const saasProducts: SaaSProduct[] = [
   {
-    id: "sivaraam-clinic",
+    id: "autouml",
     num: "01",
-    name: "Sivaraam Clinic Cloud",
-    shortName: "Sivaraam Clinic",
-    tagline: "Online Clinic & Patient Management Platform",
-    category: "Healthcare System",
-    status: "Live",
-    statusBadge: "Live in Production",
+    name: "AutoUML",
+    tagline: "AI UML & Cloud Architecture Diagram Generator",
+    tag: "SaaS Platform",
+    category: "AI Architecture",
+    statusBadge: "Live SaaS",
     simpleDescription:
-      "A complete cloud system built for clinics and doctors to manage patient appointments, digital prescriptions, and medical records in one easy dashboard.",
-    whatItDoes: "Handles online patient bookings and calendar schedules without double-booking.",
-    whoItIsFor: "Doctors, clinics, and hospital administrators.",
-    keyBenefit: "Eliminates paper records and saves hours of manual front-desk work.",
-    stack: ["Next.js 14", "TypeScript", "MongoDB", "TailwindCSS", "Vercel"],
-    liveUrl: "https://sivaraam-clinic.vercel.app",
-    color: "#C8F135", // 01: Signature Electric Lime
+      "Describe a system in plain English or upload an SRS (PDF/DOCX) to generate Class, ER, Cloud Architecture, Sequence, Use Case, and Activity diagrams in ~2 seconds via DeepSeek-R1 with Gemini & Groq failover.",
+    whatItDoes:
+      "Imports PlantUML, saves portable .autouml files, auto-generates getters/setters, and exports Vector SVG, SQL DDL, PNG & PDF.",
+    keyBenefit:
+      "Replaces hours of manual diagramming with instant AI modeling, SQL schema export, and BYOK or Pro access.",
+    stack: ["Next.js", "TypeScript", "DeepSeek-R1", "Gemini / Groq", "SVG & SQL DDL"],
+    actions: [
+      { label: "Open AutoUML App", href: "https://app.autouml.com/", variant: "primary" },
+      { label: "Product Site", href: "https://www.autouml.com/", variant: "secondary" },
+    ],
     theme: "light",
   },
   {
-    id: "omniflow-ai",
+    id: "baglo",
     num: "02",
-    name: "OmniFlow AI",
-    shortName: "OmniFlow AI",
-    tagline: "AI Invoice & Document Data Extractor",
-    category: "AI Automation Tool",
-    status: "Building",
-    statusBadge: "In Active Development",
+    name: "Baglo",
+    tagline: "Zero-Commission Storefront & Ops SaaS for Social Sellers",
+    tag: "SaaS Platform",
+    category: "Social Commerce",
+    statusBadge: "Live in Production",
     simpleDescription:
-      "An intelligent AI scanner that automatically reads PDF invoices, receipts, and forms, extracts the key data accurately, and saves it into the database.",
-    whatItDoes: "Scans uploaded PDFs and pulls out totals, dates, vendor names, and line items.",
-    whoItIsFor: "Finance teams, small businesses, and accountants.",
-    keyBenefit: "Stops manual typing errors and processes documents in seconds instead of hours.",
-    stack: ["Python", "FastAPI", "Next.js", "OpenAI", "PostgreSQL", "Docker"],
-    liveUrl: null,
-    color: "#1D4ED8", // 02: Slightly Dark Blue (Royal Cobalt)
+      "Turns Instagram, Facebook Marketplace, WhatsApp, and TikTok DMs into a clean /@brand storefront with bank-slip duplicate detection, Payment Links, COD, 24h stock holds, and courier tools.",
+    whatItDoes:
+      "Powers no-signup 30s buyer checkouts, area/worldwide shipping tables, Buyer CRM, 4×6 packing slips, and net profit tracking.",
+    keyBenefit:
+      "0% sales commission while eliminating manual DM order chaos, double-sold inventory, and slip verification errors.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS"],
+    actions: [
+      { label: "Open Live Platform", href: "https://baglo-five.vercel.app/", variant: "primary" },
+      { label: "Interactive Demo", href: "https://baglo-five.vercel.app/demo", variant: "secondary" },
+    ],
     theme: "dark",
   },
   {
-    id: "agentforge",
+    id: "tablesos",
     num: "03",
-    name: "AgentForge Studio",
-    shortName: "AgentForge",
-    tagline: "Autonomous Multi-Agent AI Coding Workspace",
-    category: "Developer Platform",
-    status: "Live",
-    statusBadge: "Live Demo Available",
+    name: "TableSOS",
+    tagline: "Online QR Ordering & Modern Restaurant POS System",
+    tag: "SaaS Platform",
+    category: "Hospitality & POS",
+    statusBadge: "Live · tablesos.com",
     simpleDescription:
-      "A developer platform where multiple AI agents collaborate to write, test, and debug code step-by-step, showing their thinking process in real time.",
-    whatItDoes: "Coordinates AI agents to plan, program, and review code projects autonomously.",
-    whoItIsFor: "Software engineers and AI developers.",
-    keyBenefit: "Speeds up software development by automating routine coding and bug fixing.",
-    stack: ["Python", "OpenAI", "Docker", "TypeScript", "React Flow"],
-    liveUrl: "https://sivaraam-clinic.vercel.app",
-    color: "#FFFFFF", // 03: Crisp White
+      "A modern restaurant commerce platform combining instant table-side QR menu ordering with a unified cloud POS system for real-time kitchen, table, and billing operations.",
+    whatItDoes:
+      "Lets diners scan table QR codes to order immediately while staff manage live kitchen tickets, POS billing, and table workflows.",
+    keyBenefit:
+      "Speeds up table turnover, cuts order mistakes, and replaces legacy POS setups with one streamlined workflow.",
+    stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Cloud POS"],
+    actions: [
+      { label: "Open TableSOS", href: "https://tablesos.com", variant: "primary" },
+    ],
     theme: "light",
   },
   {
-    id: "eventpulse",
+    id: "contextbridge",
     num: "04",
-    name: "EventPulse Microservices",
-    shortName: "EventPulse",
-    tagline: "High-Traffic Event Registration & Ticketing Backend",
-    category: "Cloud Infrastructure",
-    status: "Live",
-    statusBadge: "API Live & Tested",
+    name: "ContextBridge",
+    tagline: "Cross-Model AI Context Handoff Extension & Workspace",
+    tag: "Chrome Extension",
+    category: "MV3 + Web App",
+    statusBadge: "Live Extension + App",
     simpleDescription:
-      "A cloud backend engine engineered to handle thousands of users buying tickets or registering for events at the same moment without crashing or slowing down.",
-    whatItDoes: "Processes ticket requests during high-demand bursts with queue fallbacks.",
-    whoItIsFor: "Event ticketing companies and high-volume registration websites.",
-    keyBenefit: "Guarantees 100% uptime with instant automated email confirmations.",
-    stack: ["Node.js", "Docker", "Microservices", "Redis", "MongoDB"],
-    liveUrl: "https://sivaraam-clinic.vercel.app",
-    color: "#0C0C0C", // 04: Sleek Black
+      "Move live engineering threads between ChatGPT, Claude, Gemini, and Grok without losing user constraints, accepted architecture decisions, latest code, or uploaded file checklists.",
+    whatItDoes:
+      "Captures live DOM threads, separates settled rules from rejected paths (~85% smaller prompts), tracks files, and auto-pastes in one click.",
+    keyBenefit:
+      "Compresses 42k-token sessions into ~7.8k high-signal handoffs with zero training on user transcripts.",
+    stack: ["TypeScript", "Chrome MV3", "Next.js", "DOM Extraction", "PostgreSQL"],
+    actions: [
+      { label: "Open Workspace", href: "https://context-bridge-blue.vercel.app/", variant: "primary" },
+      { label: "Download extension", href: "https://chromewebstore.google.com/detail/eommepjlmfikcglmimhbllkohlhphndj?utm_source=item-share-cb", variant: "secondary" },
+    ],
+    theme: "dark",
+  },
+  {
+    id: "viyasa",
+    num: "05",
+    name: "Viyasa",
+    tagline: "Strictly Offline On-Device AI Writing Assistant",
+    tag: "Android App",
+    category: "On-Device AI",
+    statusBadge: "APK Release Live",
+    simpleDescription:
+      "Powered by Google LiteRT-LM (Gemma 3 270M-IT & Qwen3 0.6B Q4 + custom .litertlm sideloading), Viyasa runs quantized LLMs directly on-device with zero cloud calls and zero fees.",
+    whatItDoes:
+      "Integrates with Android 14/15 ACTION_PROCESS_TEXT for <2s in-place rewrites plus a floating dock for tone Rewrite, 9-language Translate, Summarize, and Continue Writing.",
+    keyBenefit:
+      "Delivers ~1.5s local inference with live latency reporting and CPU/RAM/OpenCL hardware inspection completely offline.",
+    stack: ["Kotlin", "Jetpack Compose", "Google LiteRT-LM", "MVVM", "Material 3"],
+    actions: [
+      {
+        label: "Download Viyasa.apk",
+        href: "https://github.com/Bavi2002/Viyasa/releases/latest/download/Viyasa.apk",
+        variant: "primary",
+      },
+      {
+        label: "GitHub Releases",
+        href: "https://github.com/Bavi2002/Viyasa/releases/latest",
+        variant: "secondary",
+      },
+    ],
+    theme: "light",
+  },
+  {
+    id: "moodnag",
+    num: "06",
+    name: "MoodNag",
+    tagline: "Mood-Aware Offline Task Manager & Habit Coach",
+    tag: "Android App",
+    category: "Productivity",
+    statusBadge: "APK Release Live",
+    simpleDescription:
+      "A privacy-first Android task manager whose personas react emotionally to task urgency—keeping you on schedule with escalating reminders, 7-day habit streaks, and a resizable home widget.",
+    whatItDoes:
+      "Supports Timed, Daily repeating, Generic, and Goal tasks with 15m/1h/overdue alerts, themes, and a resizable home screen widget.",
+    keyBenefit:
+      "Builds consistent daily completion streaks with 100% on-device storage and zero cloud dependencies.",
+    stack: ["Kotlin", "Android SDK", "Home Widgets", "Notifications", "Offline Storage"],
+    actions: [
+      {
+        label: "Download MoodNag.apk",
+        href: "https://github.com/Bavi2002/MoodNag/releases/latest/download/MoodNag.apk",
+        variant: "primary",
+      },
+      {
+        label: "GitHub Releases",
+        href: "https://github.com/Bavi2002/MoodNag/releases/latest",
+        variant: "secondary",
+      },
+    ],
     theme: "dark",
   },
 ];
 
+function getRelativeOffset(index: number, active: number, total: number): number {
+  let diff = (index - active) % total;
+  if (diff > total / 2) diff -= total;
+  if (diff < -total / 2) diff += total;
+  return diff;
+}
+
 export default function SaaSProducts() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const total = saasProducts.length;
 
-  const liveCount = saasProducts.filter((p) => p.status === "Live").length;
-  const buildingCount = saasProducts.filter((p) => p.status === "Building").length;
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  const goPrev = () => {
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  };
+
+  const goNext = () => {
+    setActiveIndex((prev) => (prev + 1) % total);
+  };
 
   return (
-    <section id="saas" className="py-20 sm:py-24 md:py-32 px-4 sm:px-6 bg-paper relative overflow-hidden">
+    <section
+      id="saas"
+      className="py-20 sm:py-24 lg:py-28 px-4 sm:px-6 bg-paper relative overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto">
-        {/* Recruiter-Friendly Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14 md:mb-16">
-          <div>
-            <div className="flex items-center gap-3 mb-3 sm:mb-4">
-              <span className="section-label">SaaS & Products</span>
-              <div className="h-px w-12 sm:w-16 bg-ink/10" />
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-lime text-ink border border-ink/15 shadow-xs">
-                <span className="w-2 h-2 rounded-full bg-ink animate-pulse" />
-                Featured Work
-              </span>
-            </div>
-
-            <h2
-              className="font-sans font-bold text-ink text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-tight"
-            >
-              Built & Building<span className="text-lime">.</span>
-            </h2>
-
-            <p className="text-sm sm:text-base text-ink/80 max-w-2xl mt-3 sm:mt-4 leading-relaxed font-normal">
-              Real-world SaaS products, AI platforms, and cloud architectures I have engineered from scratch.
-              Click or tap each card to explore details and live platforms.
-            </p>
-          </div>
-
-          {/* Quick Status Pill Bar */}
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 bg-white px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl border border-ink/15 shadow-xs self-start lg:self-end">
-            <div className="flex items-center gap-2 text-xs font-mono text-ink font-bold">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Live Products ({liveCount})</span>
-            </div>
-            <div className="hidden sm:block h-4 w-px bg-ink/15" />
-            <div className="flex items-center gap-2 text-xs font-mono text-ink font-bold">
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse" />
-              <span>In Development ({buildingCount})</span>
-            </div>
-          </div>
+        {/* Header: Label + Same-level Heading & Right Description */}
+        <div className="flex items-center gap-4 mb-8 sm:mb-10">
+          <span className="section-label">Platforms &amp; Apps</span>
+          <div className="flex-1 max-w-xs h-px bg-ink/10" />
         </div>
 
-        {/* ─── DESKTOP EXPANDING VERTICAL DECKS (SCREEN WIDTH >= 1024px) ─── */}
-        <div className="hidden lg:flex gap-3 xl:gap-4 min-h-[580px] h-[600px] w-full">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
+          <h2 className="font-sans font-bold text-ink text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-tight">
+            Built &amp; Building<span className="text-lime">.</span>
+          </h2>
+
+          <p className="font-body text-sm sm:text-base text-ink/75 max-w-md leading-relaxed lg:text-right">
+            Real-world products I have designed, engineered, and shipped end-to-end across web platforms, browser tools, and standalone applications.
+          </p>
+        </div>
+
+        {/* 3D Straight Stacked Horizontal Deck (Zero Opacity/Glassiness, Scaled Depth) */}
+        <div className="relative w-full h-[610px] sm:h-[575px] md:h-[565px] lg:h-[565px] mb-4 sm:mb-6">
+          {/* Desktop / Tablet Side Cycle Arrows */}
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous product"
+            className="hidden md:grid place-items-center absolute left-2 lg:left-4 top-1/2 -translate-y-1/2 z-40 w-12 h-12 rounded-full bg-white border border-ink/20 text-ink hover:bg-ink hover:text-paper transition-all duration-200 shadow-lg cursor-pointer"
+          >
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next product"
+            className="hidden md:grid place-items-center absolute right-2 lg:right-4 top-1/2 -translate-y-1/2 z-40 w-12 h-12 rounded-full bg-ink border border-ink text-paper hover:bg-lime hover:text-ink transition-all duration-200 shadow-lg cursor-pointer"
+          >
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+
+          {/* Stacked Cards */}
           {saasProducts.map((p, idx) => {
-            const isExpanded = activeIndex === idx;
+            const offset = getRelativeOffset(idx, activeIndex, total);
+            const absOffset = Math.abs(offset);
+            const maxVisible = isMobile ? 1 : 2;
+            const isCenter = offset === 0;
+            const isInDeck = absOffset <= maxVisible;
             const isDark = p.theme === "dark";
+
+            const translatePct = !isInDeck ? 0 : isMobile ? offset * 12 : offset * 34;
+            const scale = isCenter ? 1 : absOffset === 1 ? 0.86 : absOffset === 2 ? 0.72 : 0.65;
+            const zIndex = isCenter ? 30 : absOffset === 1 ? 20 : absOffset === 2 ? 10 : 0;
 
             return (
               <div
                 key={p.id}
-                onMouseEnter={() => setActiveIndex(idx)}
-                onClick={() => setActiveIndex(idx)}
-                style={{
-                  flex: isExpanded ? "4 1 0%" : "1 1 0%",
-                  backgroundColor: p.color,
+                onClick={() => {
+                  if (!isCenter && isInDeck) setActiveIndex(idx);
                 }}
-                className={`relative rounded-3xl ${
-                  isExpanded ? "p-6 xl:p-8" : "p-4 xl:p-6"
-                } transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] border ${
-                  isDark ? "border-white/10" : "border-ink/15"
-                } overflow-hidden cursor-pointer shadow-sm hover:shadow-2xl flex flex-col justify-between min-w-0`}
+                style={{
+                  transform: `translate3d(calc(-50% + ${translatePct}%), 0, 0) scale(${scale})`,
+                  zIndex,
+                  pointerEvents: isInDeck ? "auto" : "none",
+                }}
+                className={`absolute top-0 left-1/2 w-[90%] sm:w-[78%] md:w-[68%] lg:w-[640px] h-full will-change-transform transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  !isCenter && isInDeck ? "cursor-pointer" : ""
+                }`}
               >
-                {/* Background Watermark Number */}
-                <div
-                  className="absolute right-4 bottom-2 text-8xl xl:text-9xl font-sans font-black pointer-events-none select-none transition-all duration-700"
-                  style={{
-                    color: isDark ? "#FFFFFF" : "#000000",
-                    opacity: isExpanded ? 0.08 : 0.04,
-                  }}
+                <article
+                  className={`h-full rounded-3xl border p-5 sm:p-7 lg:p-8 flex flex-col justify-between overflow-hidden transition-colors duration-300 ${
+                    isCenter
+                      ? "shadow-[0_28px_70px_rgba(12,12,12,0.18)]"
+                      : "shadow-lg"
+                  } ${
+                    isDark
+                      ? isCenter
+                        ? "bg-[#141414] text-white border-white/20"
+                        : "bg-[#1C1C1C] text-zinc-400 border-white/10"
+                      : isCenter
+                      ? "bg-white text-ink border-ink/20"
+                      : "bg-[#F3F1EA] text-zinc-500 border-ink/10"
+                  }`}
                 >
-                  {p.num}
-                </div>
-
-                {isExpanded ? (
-                  /* ─── EXPANDED DECK ─── */
-                  <div className="h-full flex flex-col justify-between z-10 animate-fadeIn min-w-0">
+                  <div
+                    className={`h-full flex flex-col justify-between transition-all duration-300 ${
+                      isCenter ? "" : "pointer-events-none select-none"
+                    }`}
+                  >
                     <div>
-                      {/* Top Header info */}
+                      {/* Top Row: Number, Inside Tag, Category, Status */}
                       <div
-                        className={`flex items-center justify-between gap-4 border-b ${
-                          isDark ? "border-white/20" : "border-ink/15"
-                        } pb-4 mb-5 xl:mb-6`}
+                        className={`flex items-center justify-between gap-2 pb-3.5 sm:pb-4 mb-4 sm:mb-5 border-b ${
+                          isDark ? "border-white/15" : "border-ink/10"
+                        }`}
                       >
-                        <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
-                          {/* Status Badge */}
+                        <div className="flex items-center gap-2 flex-wrap">
                           <span
-                            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold shadow-xs ${
+                            className={`font-mono text-xs font-bold ${
                               isDark
-                                ? p.color === "#0C0C0C"
-                                  ? "bg-lime text-ink"
-                                  : "bg-white text-ink"
-                                : "bg-ink text-white"
+                                ? isCenter
+                                  ? "text-lime"
+                                  : "text-lime/60"
+                                : isCenter
+                                ? "text-ink/65"
+                                : "text-ink/40"
                             }`}
                           >
-                            <span
-                              className={`w-2 h-2 rounded-full ${
-                                p.status === "Live"
-                                  ? p.color === "#0C0C0C"
-                                    ? "bg-ink"
-                                    : "bg-emerald-600"
-                                  : "bg-amber-500"
-                              } animate-pulse`}
-                            />
-                            {p.statusBadge}
+                            #{p.num}
                           </span>
 
                           <span
-                            className={`text-xs font-mono font-bold px-3 py-1.5 rounded-full border ${
+                            className={`px-3 py-1 rounded-full font-mono text-[11px] font-bold ${
                               isDark
-                                ? "bg-white/15 text-white border-white/20"
-                                : "bg-ink/10 text-ink border-ink/15"
+                                ? isCenter
+                                  ? "bg-lime text-ink"
+                                  : "bg-white/10 text-zinc-300"
+                                : isCenter
+                                ? "bg-ink text-lime"
+                                : "bg-ink/10 text-ink/60"
+                            }`}
+                          >
+                            {p.tag}
+                          </span>
+
+                          <span
+                            className={`px-2.5 py-1 rounded-full font-mono text-[11px] font-medium ${
+                              isDark
+                                ? isCenter
+                                  ? "bg-white/10 text-zinc-200"
+                                  : "bg-white/5 text-zinc-400"
+                                : isCenter
+                                ? "bg-warm text-ink/80"
+                                : "bg-warm/60 text-ink/55"
                             }`}
                           >
                             {p.category}
@@ -224,131 +342,134 @@ export default function SaaSProducts() {
                         </div>
 
                         <span
-                          className={`text-xs font-mono font-bold flex-shrink-0 ${
-                            isDark ? "text-white" : "text-ink"
+                          className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold flex-shrink-0 ${
+                            isDark
+                              ? isCenter
+                                ? "text-emerald-300"
+                                : "text-emerald-300/60"
+                              : isCenter
+                              ? "text-emerald-700"
+                              : "text-emerald-700/60"
                           }`}
                         >
-                          #{p.num} of 0{saasProducts.length}
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              isCenter ? "animate-pulse" : ""
+                            } ${
+                              isDark ? "bg-emerald-400" : "bg-emerald-600"
+                            }`}
+                          />
+                          {p.statusBadge}
                         </span>
                       </div>
 
-                      {/* Main Title & Tagline */}
-                      <div className="space-y-1 mb-4">
+                      {/* Title & Tagline */}
+                      <div className="mb-2.5 sm:mb-3">
                         <h3
-                          className={`text-2xl xl:text-4xl font-extrabold tracking-tight font-sans break-words ${
-                            isDark ? "text-white" : "text-black"
+                          className={`font-sans font-extrabold text-2xl sm:text-3xl tracking-tight ${
+                            isDark
+                              ? isCenter
+                                ? "text-white"
+                                : "text-zinc-300"
+                              : isCenter
+                              ? "text-ink"
+                              : "text-zinc-600"
                           }`}
                           style={{ letterSpacing: "-0.03em" }}
                         >
                           {p.name}
                         </h3>
                         <p
-                          className={`text-sm xl:text-base font-semibold ${
+                          className={`font-body text-sm sm:text-base font-medium mt-0.5 ${
                             isDark
-                              ? p.color === "#0C0C0C"
+                              ? isCenter
                                 ? "text-lime"
-                                : "text-sky-200"
-                              : "text-neutral-700"
+                                : "text-lime/55"
+                              : isCenter
+                              ? "text-zinc-600"
+                              : "text-zinc-400"
                           }`}
                         >
                           {p.tagline}
                         </p>
                       </div>
 
-                      {/* Clear Product Description */}
+                      {/* Crisp Readable Description */}
                       <p
-                        className={`text-sm xl:text-base leading-relaxed max-w-2xl mb-5 font-normal ${
-                          isDark ? "text-white" : "text-neutral-900"
+                        className={`font-body text-xs sm:text-[15px] leading-relaxed mb-3.5 sm:mb-4 ${
+                          isDark
+                            ? isCenter
+                              ? "text-zinc-200"
+                              : "text-zinc-400"
+                            : isCenter
+                            ? "text-zinc-700"
+                            : "text-zinc-500"
                         }`}
                       >
                         {p.simpleDescription}
                       </p>
 
-                      {/* Key Highlights (Clear Plain English Bullets) */}
+                      {/* Highlights Box */}
                       <div
-                        className={`space-y-2 mb-5 p-3.5 xl:p-4 rounded-2xl border ${
+                        className={`rounded-2xl p-3 sm:p-4 border space-y-1.5 font-body text-xs sm:text-sm leading-relaxed ${
                           isDark
-                            ? "bg-black/25 border-white/20"
-                            : "bg-black/5 border-black/10"
+                            ? isCenter
+                              ? "bg-[#1C1C1C] border-white/10 text-zinc-200"
+                              : "bg-[#232323] border-white/5 text-zinc-400"
+                            : isCenter
+                            ? "bg-paper border-ink/10 text-zinc-700"
+                            : "bg-[#EAE7DE] border-ink/5 text-zinc-500"
                         }`}
                       >
-                        <div
-                          className={`text-xs font-mono uppercase tracking-wider font-bold ${
-                            isDark ? "text-white" : "text-black"
-                          }`}
-                        >
-                          Key Highlights:
-                        </div>
-                        <ul className="space-y-1.5 text-xs xl:text-sm">
-                          <li
-                            className={`flex items-start gap-2 ${
-                              isDark ? "text-white" : "text-black"
-                            }`}
+                        <p>
+                          <strong
+                            className={
+                              isDark
+                                ? isCenter
+                                  ? "text-white"
+                                  : "text-zinc-300"
+                                : isCenter
+                                ? "text-ink"
+                                : "text-zinc-600"
+                            }
                           >
-                            <span
-                              className={`w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 ${
-                                isDark
-                                  ? p.color === "#0C0C0C"
-                                    ? "bg-lime"
-                                    : "bg-white"
-                                  : "bg-black"
-                              }`}
-                            />
-                            <span>
-                              <strong>What it does:</strong> {p.whatItDoes}
-                            </span>
-                          </li>
-                          <li
-                            className={`flex items-start gap-2 ${
-                              isDark ? "text-white" : "text-black"
-                            }`}
+                            Key capability:
+                          </strong>{" "}
+                          {p.whatItDoes}
+                        </p>
+                        <p className="hidden sm:block">
+                          <strong
+                            className={
+                              isDark
+                                ? isCenter
+                                  ? "text-white"
+                                  : "text-zinc-300"
+                                : isCenter
+                                ? "text-ink"
+                                : "text-zinc-600"
+                            }
                           >
-                            <span
-                              className={`w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 ${
-                                isDark
-                                  ? p.color === "#0C0C0C"
-                                    ? "bg-lime"
-                                    : "bg-white"
-                                  : "bg-black"
-                              }`}
-                            />
-                            <span>
-                              <strong>Who it is for:</strong> {p.whoItIsFor}
-                            </span>
-                          </li>
-                          <li
-                            className={`flex items-start gap-2 ${
-                              isDark ? "text-white" : "text-black"
-                            }`}
-                          >
-                            <span
-                              className={`w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 ${
-                                isDark
-                                  ? p.color === "#0C0C0C"
-                                    ? "bg-lime"
-                                    : "bg-white"
-                                  : "bg-black"
-                              }`}
-                            />
-                            <span>
-                              <strong>Impact:</strong> {p.keyBenefit}
-                            </span>
-                          </li>
-                        </ul>
+                            Impact:
+                          </strong>{" "}
+                          {p.keyBenefit}
+                        </p>
                       </div>
                     </div>
 
-                    {/* Bottom Footer: Stack & Live Action Button */}
-                    <div>
-                      {/* Tech Stack Pills */}
-                      <div className="flex flex-wrap gap-1.5 xl:gap-2 mb-5">
+                    {/* Stack & Action Buttons */}
+                    <div className="pt-3 sm:pt-4">
+                      <div className="flex flex-wrap gap-1.5 mb-3.5 sm:mb-4">
                         {p.stack.map((tech) => (
                           <span
                             key={tech}
-                            className={`text-[11px] xl:text-xs font-mono font-bold px-2.5 py-1 rounded-lg border ${
+                            className={`font-mono text-[10px] sm:text-[11px] font-medium px-2.5 py-1 rounded-md border ${
                               isDark
-                                ? "bg-white/20 text-white border-white/25"
-                                : "bg-black/10 text-black border-black/15"
+                                ? isCenter
+                                  ? "bg-white/10 text-zinc-100 border-white/15"
+                                  : "bg-white/5 text-zinc-400 border-white/10"
+                                : isCenter
+                                ? "bg-warm/60 text-ink/85 border-ink/10"
+                                : "bg-warm/40 text-ink/50 border-ink/8"
                             }`}
                           >
                             {tech}
@@ -356,316 +477,119 @@ export default function SaaSProducts() {
                         ))}
                       </div>
 
-                      {/* Action Button: Live Link Only */}
-                      <div className="flex items-center gap-3 pt-1">
-                        {p.liveUrl ? (
-                          <a
-                            href={p.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className={`text-xs xl:text-sm font-bold rounded-full inline-flex items-center gap-2 transition duration-200 shadow-sm ${
-                              isDark
-                                ? p.color === "#0C0C0C"
-                                  ? "bg-lime text-ink hover:bg-white"
-                                  : "bg-white text-blue-900 hover:bg-lime hover:text-black"
-                                : "mag-btn"
-                            }`}
-                            style={{ padding: "11px 24px" }}
-                          >
-                            <span>Open Live Website</span>
-                            <svg
-                              className="w-4 h-4"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
+                      <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                        {p.actions.map((action) => {
+                          const isPrimary = action.variant === "primary";
+                          const isDownload = action.label.toLowerCase().includes("download");
+                          const icon = isDownload ? (
+                            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                              <polyline points="7 10 12 15 17 10" />
+                              <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                          ) : (
+                            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
                               <path d="M7 17L17 7M7 7h10v10" />
                             </svg>
-                          </a>
-                        ) : (
-                          <div
-                            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-mono font-bold ${
-                              isDark
-                                ? "bg-white/20 text-white border border-white/30"
-                                : "bg-black text-white"
-                            }`}
-                          >
-                            <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
-                            <span>In Development • Beta Soon</span>
-                          </div>
-                        )}
+                          );
+
+                          if (isPrimary) {
+                            return (
+                              <a
+                                key={action.label}
+                                href={action.href}
+                                target="_blank"
+                                rel="noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className={`font-body text-xs sm:text-sm font-semibold rounded-full inline-flex items-center gap-2 transition duration-200 ${
+                                  isDark
+                                    ? isCenter
+                                      ? "bg-lime text-ink hover:bg-white"
+                                      : "bg-white/15 text-zinc-300"
+                                    : isCenter
+                                    ? "bg-ink text-paper hover:bg-lime hover:text-ink"
+                                    : "bg-ink/15 text-ink/60"
+                                }`}
+                                style={{ padding: "9px 18px" }}
+                              >
+                                <span>{action.label}</span>
+                                {icon}
+                              </a>
+                            );
+                          }
+
+                          return (
+                            <a
+                              key={action.label}
+                              href={action.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className={`font-body text-xs sm:text-sm font-medium rounded-full inline-flex items-center gap-1.5 border transition duration-200 ${
+                                isDark
+                                  ? isCenter
+                                    ? "border-white/25 text-zinc-100 hover:bg-white/10"
+                                    : "border-white/10 text-zinc-400"
+                                  : isCenter
+                                  ? "border-ink/20 text-ink hover:bg-warm/60"
+                                  : "border-ink/10 text-ink/50"
+                              }`}
+                              style={{ padding: "8px 16px" }}
+                            >
+                              <span>{action.label}</span>
+                              {icon}
+                            </a>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
-                ) : (
-                  /* ─── COLLAPSED DECK ─── */
-                  <div className="h-full flex flex-col justify-between py-2 z-10 select-none min-w-0 w-full">
-                    {/* Top deck number & status indicator */}
-                    <div className="flex items-center justify-between w-full px-1">
-                      <span
-                        className={`text-sm font-mono font-black ${
-                          isDark ? "text-white" : "text-black"
-                        }`}
-                      >
-                        #{p.num}
-                      </span>
-                      <span
-                        className={`w-2.5 h-2.5 rounded-full ${
-                          p.status === "Live"
-                            ? p.color === "#0C0C0C"
-                              ? "bg-lime"
-                              : "bg-emerald-400"
-                            : "bg-amber-400"
-                        } shadow-xs flex-shrink-0`}
-                      />
-                    </div>
-
-                    {/* Middle: Clean short name and category */}
-                    <div className="my-auto flex flex-col items-center text-center px-1 w-full">
-                      <span
-                        className={`text-[10px] xl:text-[11px] font-mono uppercase tracking-wider font-bold mb-1.5 leading-tight ${
-                          isDark ? "text-white/80" : "text-black/75"
-                        }`}
-                      >
-                        {p.category}
-                      </span>
-
-                      <h4
-                        className={`font-sans font-black text-base xl:text-lg leading-tight tracking-tight break-words max-w-full ${
-                          isDark ? "text-white" : "text-black"
-                        }`}
-                      >
-                        {p.shortName}
-                      </h4>
-
-                      <span
-                        className={`mt-3 text-[11px] font-mono font-bold px-2.5 py-1 rounded-full border ${
-                          isDark
-                            ? "bg-white/15 text-white border-white/20"
-                            : "bg-black/10 text-black border-black/15"
-                        }`}
-                      >
-                        View →
-                      </span>
-                    </div>
-
-                    {/* Bottom Status pill */}
-                    <div className="flex items-center justify-center w-full px-1">
-                      <span
-                        className={`text-[10px] xl:text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full truncate ${
-                          isDark
-                            ? p.color === "#0C0C0C"
-                              ? "bg-lime text-ink"
-                              : "bg-white text-ink"
-                            : "bg-black text-white"
-                        }`}
-                      >
-                        {p.status}
-                      </span>
-                    </div>
-                  </div>
-                )}
+                </article>
               </div>
             );
           })}
         </div>
 
-        {/* ─── MOBILE & MEDIUM SCREEN ACCORDION STACK (SCREEN WIDTH < 1024px) ─── */}
-        <div className="lg:hidden flex flex-col gap-4 sm:gap-5">
-          {saasProducts.map((p, idx) => {
-            const isExpanded = activeIndex === idx;
-            const isDark = p.theme === "dark";
+        {/* Bottom Controls: Mobile Arrows + Dots */}
+        <div className="mt-8 sm:mt-10 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous product"
+            className="md:hidden w-10 h-10 rounded-full bg-white border border-ink/20 text-ink hover:bg-ink hover:text-paper transition grid place-items-center shadow-sm cursor-pointer"
+          >
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
 
-            return (
-              <div
-                key={p.id}
-                onClick={() => setActiveIndex(isExpanded ? (idx === 0 ? 1 : 0) : idx)}
-                style={{
-                  backgroundColor: p.color,
-                }}
-                className={`rounded-2xl sm:rounded-3xl border ${
-                  isDark ? "border-white/10" : "border-ink/15"
-                } p-5 sm:p-6 md:p-8 transition-all duration-300 shadow-sm cursor-pointer`}
-              >
-                {/* Header row */}
-                <div className="flex items-center justify-between gap-3 sm:gap-4">
-                  <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                    <span
-                      className={`text-sm sm:text-base font-mono font-black flex-shrink-0 ${
-                        isDark ? "text-white" : "text-black"
-                      }`}
-                    >
-                      #{p.num}
-                    </span>
-                    <div className="min-w-0">
-                      <h3
-                        className={`font-sans font-black text-lg sm:text-xl md:text-2xl truncate ${
-                          isDark ? "text-white" : "text-black"
-                        }`}
-                      >
-                        {p.name}
-                      </h3>
-                      <p
-                        className={`text-xs sm:text-sm font-mono font-bold truncate ${
-                          isDark ? "text-white/80" : "text-black/70"
-                        }`}
-                      >
-                        {p.category}
-                      </p>
-                    </div>
-                  </div>
+          <div className="flex items-center gap-2">
+            {saasProducts.map((p, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`View ${p.name}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    active ? "w-8 bg-ink" : "w-2 bg-ink/25 hover:bg-ink/50"
+                  }`}
+                />
+              );
+            })}
+          </div>
 
-                  <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-                    <span
-                      className={`text-xs font-mono px-2.5 sm:px-3 py-1 rounded-full font-bold ${
-                        isDark
-                          ? p.color === "#0C0C0C"
-                            ? "bg-lime text-ink"
-                            : "bg-white text-ink"
-                          : "bg-black text-white"
-                      }`}
-                    >
-                      {p.status}
-                    </span>
-                    <div
-                      className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center border transition-transform duration-300 ${
-                        isDark
-                          ? "border-white/30 text-white"
-                          : "border-black/20 text-black"
-                      }`}
-                      style={{
-                        transform: isExpanded ? "rotate(180deg)" : "rotate(0deg)",
-                      }}
-                    >
-                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                        <path d="M6 9l6 6 6-6" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Expanded Details on Mobile & Medium screens */}
-                {isExpanded && (
-                  <div
-                    className={`mt-4 sm:mt-6 pt-4 sm:pt-6 border-t ${
-                      isDark ? "border-white/20" : "border-black/15"
-                    } space-y-4 sm:space-y-5 animate-fadeIn`}
-                  >
-                    {/* Responsive two-column on tablet (md), single column on phone */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                      <div className="space-y-3 sm:space-y-4">
-                        <p
-                          className={`text-sm sm:text-base font-semibold ${
-                            isDark
-                              ? p.color === "#0C0C0C"
-                                ? "text-lime"
-                                : "text-sky-200"
-                              : "text-neutral-800"
-                          }`}
-                        >
-                          {p.tagline}
-                        </p>
-
-                        <p
-                          className={`text-sm sm:text-base leading-relaxed font-normal ${
-                            isDark ? "text-white" : "text-black"
-                          }`}
-                        >
-                          {p.simpleDescription}
-                        </p>
-
-                        {/* Tech Stack */}
-                        <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
-                          {p.stack.map((tech) => (
-                            <span
-                              key={tech}
-                              className={`text-xs font-mono px-2.5 py-1 rounded-md font-bold border ${
-                                isDark
-                                  ? "bg-white/20 text-white border-white/25"
-                                  : "bg-black/10 text-black border-black/15"
-                              }`}
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Highlights */}
-                      <div
-                        className={`p-4 sm:p-5 rounded-2xl border space-y-2.5 text-xs sm:text-sm ${
-                          isDark
-                            ? "bg-black/25 border-white/20"
-                            : "bg-black/5 border-black/10"
-                        }`}
-                      >
-                        <span
-                          className={`font-mono uppercase font-bold block ${
-                            isDark ? "text-white" : "text-black"
-                          }`}
-                        >
-                          Key Highlights:
-                        </span>
-                        <p className={isDark ? "text-white" : "text-black"}>
-                          <strong>What it does:</strong> {p.whatItDoes}
-                        </p>
-                        <p className={isDark ? "text-white" : "text-black"}>
-                          <strong>Who it is for:</strong> {p.whoItIsFor}
-                        </p>
-                        <p className={isDark ? "text-white" : "text-black"}>
-                          <strong>Benefit:</strong> {p.keyBenefit}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Action Button: Live Website Only */}
-                    <div className="pt-2 sm:pt-3">
-                      {p.liveUrl ? (
-                        <a
-                          href={p.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className={`text-xs sm:text-sm font-bold rounded-full inline-flex items-center gap-2 shadow-sm ${
-                            isDark
-                              ? p.color === "#0C0C0C"
-                                ? "bg-lime text-ink"
-                                : "bg-white text-blue-900"
-                              : "mag-btn"
-                          }`}
-                          style={{ padding: "10px 22px" }}
-                        >
-                          <span>Open Live Website</span>
-                          <svg
-                            className="w-4 h-4"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.5"
-                          >
-                            <path d="M7 17L17 7M7 7h10v10" />
-                          </svg>
-                        </a>
-                      ) : (
-                        <div
-                          className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-bold ${
-                            isDark
-                              ? "bg-white/20 text-white border border-white/30"
-                              : "bg-black text-white"
-                          }`}
-                        >
-                          <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
-                          <span>In Development • Beta Soon</span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next product"
+            className="md:hidden w-10 h-10 rounded-full bg-ink border border-ink text-paper hover:bg-lime hover:text-ink transition grid place-items-center shadow-sm cursor-pointer"
+          >
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
         </div>
       </div>
     </section>

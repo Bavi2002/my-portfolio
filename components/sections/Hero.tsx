@@ -55,40 +55,41 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto w-full">
 
         {/* status */}
-        <div className="anim-fadeIn mb-8 flex items-center gap-3">
-          <span className="flex items-center gap-1.5 chip chip-lime">
-            <span className="w-1.5 h-1.5 rounded-full bg-ink animate-pulse" />
+        <div className="anim-fadeIn mb-6 sm:mb-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3">
+          <span className="inline-flex items-center gap-2 chip chip-lime whitespace-nowrap self-start">
+            <span className="w-1.5 h-1.5 rounded-full bg-ink animate-pulse flex-shrink-0" />
             Available for hire
           </span>
-          <span className="section-label">
-            Software Engineer · Full-Stack Development · Sri Lanka 🇱🇰
-          </span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 section-label text-[10px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.16em]">
+            <span className="whitespace-nowrap">Software Engineer</span>
+            <span aria-hidden>·</span>
+            <span className="whitespace-nowrap">Full-Stack Development</span>
+            <span aria-hidden>·</span>
+            <span className="whitespace-nowrap">Sri Lanka 🇱🇰</span>
+          </div>
         </div>
 
         {/* headline */}
         <div
           ref={headRef}
-          className="mb-10 overflow-hidden break-words"
-          aria-label="Bavithran Sivanesan"
+          className="mb-8 sm:mb-10"
+          aria-label="I build software end-to-end."
         >
           {[
-            { text: "I Build", italic: false },
-            { text: "what", italic: false },
-            { text: "others", italic: false },
-            { text: "IMAGINE...", italic: true },
+            { text: "I", italic: false },
+            { text: "Build", italic: false },
+            { text: "Software", italic: false },
+            { text: "End-To-End.", italic: true },
           ].map((w, i) => (
             <span
               key={i}
-              className={`word inline-block anim-fadeUp mr-3 md:mr-6 font-sans font-extrabold text-ink ${
+              className={`word inline-block anim-fadeUp mr-2.5 sm:mr-4 md:mr-6 font-sans font-extrabold text-ink whitespace-nowrap ${
                 w.italic ? "italic" : ""
               }`}
               style={{
-                fontSize: "clamp(2.8rem,10vw,9rem)", // FIXED FOR MOBILE
-                letterSpacing: "-0.045em",
-                lineHeight: "0.95",
-                wordBreak: "break-word",
-                overflowWrap: "break-word",
-                maxWidth: "100%",
+                fontSize: "clamp(2.2rem, 8.8vw, 8.5rem)",
+                letterSpacing: w.text === "Software" ? "-0.015em" : "-0.040em",
+                lineHeight: "0.98",
               }}
             >
               {w.text}
@@ -102,12 +103,10 @@ export default function Hero() {
           {/* left */}
           <div className="anim-fadeUp">
             <p className="font-body text-xl text-muted leading-relaxed mb-8 max-w-lg">
-              Building web apps and AI-powered tools that turn ideas into reality.
-              Using <strong className="text-ink font-semibold">React.js</strong>,
-              <strong className="text-ink font-semibold">Next.js</strong> and
-              <strong className="text-ink font-semibold">Python</strong>.
-              <br />
-              Focused on clean, fast and reliable builds.
+              Full-stack software engineer building production web applications, RESTful APIs, and scalable backend systems.
+              Core stack: <strong className="text-ink font-semibold">React.js</strong>,{" "}
+              <strong className="text-ink font-semibold">Next.js</strong> and{" "}
+              <strong className="text-ink font-semibold">Java</strong>.
             </p>
 
             <div className="flex flex-wrap gap-3">
@@ -131,7 +130,7 @@ export default function Hero() {
               {[
                 { label: "LinkedIn", href: "https://linkedin.com/in/bavithran-sivanesan16" },
                 { label: "GitHub", href: "https://github.com/Bavi2002" },
-                { label: "bavithran.dev", href: "https://bavithran.dev" },
+                { label: "WhatsApp", href: "https://wa.me/94774840116" },
               ].map((s) => (
                 <a
                   key={s.label}

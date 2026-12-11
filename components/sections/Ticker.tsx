@@ -1,4 +1,21 @@
-const items = ["React.js","Next.js","TypeScript","Python","Tailwind CSS","Node.js","MongoDB","AWS","Docker","Figma","Prisma","OpenAI API","REST APIs","Git","Vercel","Firebase"];
+const items = [
+  "Java",
+  "Spring Boot",
+  "Next.js",
+  "React.js",
+  "TypeScript",
+  "PostgreSQL",
+  "AWS (EC2 · ECR · Lambda · Amplify)",
+  "Docker",
+  "MongoDB",
+  "Prisma",
+  "Node.js",
+  "Microservices",
+  "Redis",
+  "REST APIs",
+  "Tailwind CSS",
+  "Git",
+];
 
 export default function Ticker() {
   const doubled = [...items, ...items];

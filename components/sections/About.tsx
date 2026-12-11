@@ -1,6 +1,6 @@
 export default function About() {
   return (
-    <section id="about" className="py-32 px-6" style={{background:"var(--warm)"}}>
+    <section id="about" className="py-20 sm:py-24 lg:py-28 px-4 sm:px-6 bg-paper">
       <div className="max-w-7xl mx-auto">
 
         {/* Section header */}
@@ -25,40 +25,58 @@ export default function About() {
               into software that delivers results.
             </h2>
 
-            <div className="sr d2 grid grid-cols-2 gap-4">
+            <div className="sr d2 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <p className="font-body text-base text-muted leading-relaxed">
-                I build web applications, AI-powered tools, and business systems that solve real problems. From concept to deployment, I focus on creating software that is fast, reliable, and easy to use.
+                I build full-stack web applications, Java &amp; Spring Boot backends, and scalable SaaS systems that solve real problems. From database design to cloud deployment, I focus on clean, reliable software.
               </p>
               <p className="font-body text-base text-muted leading-relaxed">
-                Whether it's a startup idea, internal platform, or automation workflow, I enjoy turning complex requirements into clean, production-ready solutions that people actually use.
+                Working primarily with React, Next.js, TypeScript, Java, PostgreSQL, and AWS, I enjoy turning complex engineering requirements into fast, maintainable production systems.
               </p>
             </div>
 
             {/* Education card */}
-            <div className="sr d3 flex items-center gap-5 p-5 rounded-2xl bg-white border border-ink/8">
-              <div className="w-12 h-12 rounded-xl bg-ink grid place-items-center flex-shrink-0">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8F135" strokeWidth="2">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                </svg>
+            <div className="sr d3 p-5 sm:p-6 rounded-2xl bg-white border border-ink/8">
+              <div className="grid grid-cols-[auto_1fr_auto] items-center sm:items-start gap-x-3.5 sm:gap-x-4 gap-y-3">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-ink grid place-items-center flex-shrink-0">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8F135" strokeWidth="2">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                  </svg>
+                </div>
+
+                <div className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1 min-w-0">
+                  <h3 className="font-sans font-semibold text-ink text-base sm:text-lg leading-snug">
+                    BSc (Hons) in Information Technology
+                  </h3>
+                  <p className="font-body text-sm text-muted mt-1 leading-snug">
+                    Specializing in Software Engineering · SLIIT · 2023–2026
+                  </p>
+                </div>
+
+                <span className="col-start-3 row-start-1 justify-self-end chip !bg-warm !text-ink !border-ink/10 font-medium whitespace-nowrap">
+                  GPA 3.2 / 4.0
+                </span>
               </div>
-              <div className="flex-1">
-                <div className="font-sans font-semibold text-ink text-base">BSc (Hons) in Information Technology</div>
-                <div className="font-body text-sm text-muted">Specializing in Software Engineering · SLIIT · 2023–2026</div>
+
+              <div className="mt-4 pt-3.5 border-t border-ink/8 flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-lime text-ink font-mono text-[11px] font-semibold whitespace-nowrap">
+                  <span className="w-1.5 h-1.5 rounded-full bg-ink flex-shrink-0" />
+                  Completed
+                </span>
+                <span className="font-mono text-xs text-muted">
+                  Awaiting Graduation
+                </span>
               </div>
-              <span className="chip !bg-white !text-ink/80 border-ink/10">
-  GPA 3.2/4.0
-</span>
             </div>
           </div>
 
           {/* Right column — stats bento */}
           <div className="lg:col-span-5 grid grid-cols-2 gap-4">
             {[
-              { num: "10+", label: "Projects\nBuilt", bg: "bg-ink text-paper", accent: "" },
-              { num: "5+", label: "Modern\nTechnologies" , bg: "bg-lime text-ink", accent: "" },
-              { num: "2", label: "Industry\nInternships", bg: "bg-white text-ink", accent: "" },
-              { num: "AI", label: "Powered\nSolutions", bg: "bg-white text-ink", accent: "" },
+              { num: "15+", label: "Projects\nBuilt", bg: "bg-ink text-paper", accent: "" },
+              { num: "6", label: "Live Platforms\n& Apps", bg: "bg-lime text-ink", accent: "" },
+              { num: "2", label: "Industry\nRoles", bg: "bg-white text-ink", accent: "" },
+              { num: "AI", label: "& Cloud\nProduction Stack", bg: "bg-white text-ink", accent: "" },
             ].map((s, i) => (
               <div
                 key={i}

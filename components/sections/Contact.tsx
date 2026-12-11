@@ -24,7 +24,7 @@ export default function Contact() {
           {/* Left */}
           <div>
             <p className="font-body text-xl text-paper/50 leading-relaxed mb-10 max-w-md">
-              Open to frontend roles, full-stack collaborations, and interesting projects.
+              Open to Software Engineer &amp; Full-Stack roles (Java, Spring Boot, Next.js, TypeScript, PostgreSQL &amp; Cloud).
               I typically respond within 24 hours.
             </p>
 
@@ -91,7 +91,7 @@ export default function Contact() {
             {[
               { label: "GitHub", href: "https://github.com/Bavi2002" },
               { label: "LinkedIn", href: "https://linkedin.com/in/bavithran-sivanesan16" },
-              { label: "Portfolio", href: "https://bavithran.dev" },
+              { label: "WhatsApp", href: "https://wa.me/94774840116" },
             ].map(s => (
               <a
                 key={s.label}

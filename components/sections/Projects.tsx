@@ -1,210 +1,138 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+
+type ProjectCategory =
+  | "Java & Backend"
+  | "Full-Stack"
+  | "Cloud & AWS"
+  | "AI & Research";
 
 interface Project {
   num: string;
   title: string;
   desc: string;
+  category: ProjectCategory;
   stack: string[];
   live: string | null;
-  github: string;
-  thumb: string;
+  github: string | null;
   accent: string;
 }
 
 const projects: Project[] = [
-  // Initial 6 projects
   {
     num: "01",
-    title: "AI Research Copilot",
-    desc: "AI-powered research assistant that helps gather, analyze, and organize information through intelligent automation.",
-    stack: ["Python", "AI", "LLMs"],
+    title: "LaunchPilot",
+    desc: "Enterprise Feature Flag & Progressive Release Platform engineered in Java to control application features without redeploying software.",
+    category: "Java & Backend",
+    stack: ["Java", "Spring Boot", "Feature Flags", "REST API"],
     live: null,
-    github: "https://github.com/Bavi2002/Research-Copilot",
-    thumb: "/thumbnails/1.png",
+    github: "https://github.com/Bavi2002/Launchpilot",
     accent: "#C8F135",
   },
   {
     num: "02",
-    title: "Multi-Agent Coding Assistant",
-    desc: "Autonomous AI system that coordinates multiple agents to solve coding and reasoning tasks.",
-    stack: ["Python", "OpenAI", "AI Agents"],
-    live: null,
-    github: "https://github.com/Bavi2002/Tiny-Multi-Agent-Coding-Assistant",
-    thumb: "/thumbnails/1.png",
-    accent: "#B3E5FC",
-  },
-  {
-    num: "03",
-    title: "Clinic Management System",
-    desc: "Full-stack healthcare platform with appointments, patient management, and admin workflows.",
-    stack: ["Next.js", "TypeScript", "MongoDB"],
-    live: "https://sivaraam-clinic.vercel.app",
-    github: "https://github.com/Bavi2002/Sivaraam-Clinic",
-    thumb: "/thumbnails/1.png",
-    accent: "#FFE0B2",
-  },
-  {
-    num: "04",
     title: "Smart Event Platform",
-    desc: "Microservices-based event system with API Gateway and scalable backend architecture.",
-    stack: ["Node.js", "Microservices", "Docker"],
+    desc: "Full microservices-based event registration and ticketing system unifying backend services, API gateway, and frontend in JavaScript.",
+    category: "Full-Stack",
+    stack: ["Node.js", "Microservices", "API Gateway", "Docker"],
     live: null,
-    github: "https://github.com/Bavi2002/smart-event-registration-service",
-    thumb: "/thumbnails/1.png",
+    github: "https://github.com/Bavi2002/smart-event-service-SSD",
     accent: "#E1BEE7",
   },
   {
-    num: "05",
+    num: "03",
+    title: "AI Backend Builder (Research)",
+    desc: "Final-year research project: autonomous multi-agent AI system that generates structured backend architectures and services.",
+    category: "AI & Research",
+    stack: ["Python", "TypeScript", "AI Agents", "LLMs"],
+    live: null,
+    github: "https://github.com/Koshigawarman/R26-SE-029",
+    accent: "#B3E5FC",
+  },
+  {
+    num: "04",
     title: "Vehicle Rental Platform",
-    desc: "Cloud-enabled booking system with authentication and AWS/Firebase integration.",
-    stack: ["Next.js", "Firebase", "AWS"],
+    desc: "Cloud-enabled vehicle booking and rental management system with authentication and AWS/Firebase integration.",
+    category: "Cloud & AWS",
+    stack: ["Next.js", "TypeScript", "AWS", "Firebase"],
     live: null,
     github: "https://github.com/Bavi2002/Vehicle-Rental",
-    thumb: "/thumbnails/1.png",
     accent: "#C8E6C9",
   },
   {
-    num: "06",
-    title: "Serverless Backend APIs",
-    desc: "AWS Lambda-based backend services for scalable and event-driven execution.",
+    num: "05",
+    title: "AWS Lambda Serverless APIs",
+    desc: "Event-driven serverless backend services built on AWS Lambda and TypeScript for scalable cloud execution.",
+    category: "Cloud & AWS",
     stack: ["AWS Lambda", "TypeScript", "Serverless"],
     live: null,
     github: "https://github.com/Bavi2002/AWS-Lambda",
-    thumb: "/thumbnails/1.png",
     accent: "#FFD180",
   },
-
-  // Duplicated batch 1 (projects 07 to 12 - placeholder projects to update later)
+  {
+    num: "06",
+    title: "Booking MicroSaaS",
+    desc: "Lightweight full-stack appointment scheduling and booking MicroSaaS with clean REST endpoints.",
+    category: "Full-Stack",
+    stack: ["JavaScript", "Node.js", "REST API", "MicroSaaS"],
+    live: null,
+    github: "https://github.com/Bavi2002/Booking-MircroSaaS",
+    accent: "#FFE0B2",
+  },
   {
     num: "07",
-    title: "AI Research Copilot",
-    desc: "AI-powered research assistant that helps gather, analyze, and organize information through intelligent automation.",
-    stack: ["Python", "AI", "LLMs"],
-    live: null,
-    github: "https://github.com/Bavi2002/Research-Copilot",
-    thumb: "/thumbnails/1.png",
+    title: "Sivaraam Clinic",
+    desc: "Modern clinic website presenting medical services, doctor profiles, clinic hours, and patient contact details.",
+    category: "Full-Stack",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+    live: "https://sivaraam-clinic.vercel.app",
+    github: "https://github.com/Bavi2002/Sivaraam-Clinic",
     accent: "#C8F135",
   },
   {
     num: "08",
-    title: "Multi-Agent Coding Assistant",
-    desc: "Autonomous AI system that coordinates multiple agents to solve coding and reasoning tasks.",
-    stack: ["Python", "OpenAI", "AI Agents"],
+    title: "Tamil Exam Generator",
+    desc: "Automated Tamil-language exam paper generation web application built to streamline structured question creation and export.",
+    category: "Full-Stack",
+    stack: ["TypeScript", "Next.js", "React", "Export"],
     live: null,
-    github: "https://github.com/Bavi2002/Tiny-Multi-Agent-Coding-Assistant",
-    thumb: "/thumbnails/1.png",
+    github: "https://github.com/Bavi2002/tamil-exam-generator",
     accent: "#B3E5FC",
   },
   {
     num: "09",
-    title: "Clinic Management System",
-    desc: "Full-stack healthcare platform with appointments, patient management, and admin workflows.",
-    stack: ["Next.js", "TypeScript", "MongoDB"],
-    live: "https://sivaraam-clinic.vercel.app",
-    github: "https://github.com/Bavi2002/Sivaraam-Clinic",
-    thumb: "/thumbnails/1.png",
+    title: "StyleCraft",
+    desc: "Custom clothing e-commerce web application enabling customers to personalize apparel designs and order online.",
+    category: "Full-Stack",
+    stack: ["JavaScript", "React", "E-Commerce", "REST API"],
+    live: null,
+    github: "https://github.com/Bavi2002/Style_Craft",
     accent: "#FFE0B2",
   },
   {
     num: "10",
-    title: "Smart Event Platform",
-    desc: "Microservices-based event system with API Gateway and scalable backend architecture.",
-    stack: ["Node.js", "Microservices", "Docker"],
-    live: null,
-    github: "https://github.com/Bavi2002/smart-event-registration-service",
-    thumb: "/thumbnails/1.png",
-    accent: "#E1BEE7",
-  },
-  {
-    num: "11",
-    title: "Vehicle Rental Platform",
-    desc: "Cloud-enabled booking system with authentication and AWS/Firebase integration.",
-    stack: ["Next.js", "Firebase", "AWS"],
-    live: null,
-    github: "https://github.com/Bavi2002/Vehicle-Rental",
-    thumb: "/thumbnails/1.png",
-    accent: "#C8E6C9",
-  },
-  {
-    num: "12",
-    title: "Serverless Backend APIs",
-    desc: "AWS Lambda-based backend services for scalable and event-driven execution.",
-    stack: ["AWS Lambda", "TypeScript", "Serverless"],
-    live: null,
-    github: "https://github.com/Bavi2002/AWS-Lambda",
-    thumb: "/thumbnails/1.png",
-    accent: "#FFD180",
-  },
-
-  // Duplicated batch 2 (projects 13 to 18 - placeholder projects to update later)
-  {
-    num: "13",
-    title: "AI Research Copilot",
-    desc: "AI-powered research assistant that helps gather, analyze, and organize information through intelligent automation.",
-    stack: ["Python", "AI", "LLMs"],
+    title: "Research Copilot",
+    desc: "AI-powered research assistant that helps gather, analyze, and organize technical information through intelligent automation.",
+    category: "AI & Research",
+    stack: ["Python", "AI", "LLMs", "Automation"],
     live: null,
     github: "https://github.com/Bavi2002/Research-Copilot",
-    thumb: "/thumbnails/1.png",
-    accent: "#C8F135",
-  },
-  {
-    num: "14",
-    title: "Multi-Agent Coding Assistant",
-    desc: "Autonomous AI system that coordinates multiple agents to solve coding and reasoning tasks.",
-    stack: ["Python", "OpenAI", "AI Agents"],
-    live: null,
-    github: "https://github.com/Bavi2002/Tiny-Multi-Agent-Coding-Assistant",
-    thumb: "/thumbnails/1.png",
-    accent: "#B3E5FC",
-  },
-  {
-    num: "15",
-    title: "Clinic Management System",
-    desc: "Full-stack healthcare platform with appointments, patient management, and admin workflows.",
-    stack: ["Next.js", "TypeScript", "MongoDB"],
-    live: "https://sivaraam-clinic.vercel.app",
-    github: "https://github.com/Bavi2002/Sivaraam-Clinic",
-    thumb: "/thumbnails/1.png",
-    accent: "#FFE0B2",
-  },
-  {
-    num: "16",
-    title: "Smart Event Platform",
-    desc: "Microservices-based event system with API Gateway and scalable backend architecture.",
-    stack: ["Node.js", "Microservices", "Docker"],
-    live: null,
-    github: "https://github.com/Bavi2002/smart-event-registration-service",
-    thumb: "/thumbnails/1.png",
-    accent: "#E1BEE7",
-  },
-  {
-    num: "17",
-    title: "Vehicle Rental Platform",
-    desc: "Cloud-enabled booking system with authentication and AWS/Firebase integration.",
-    stack: ["Next.js", "Firebase", "AWS"],
-    live: null,
-    github: "https://github.com/Bavi2002/Vehicle-Rental",
-    thumb: "/thumbnails/1.png",
     accent: "#C8E6C9",
   },
-  {
-    num: "18",
-    title: "Serverless Backend APIs",
-    desc: "AWS Lambda-based backend services for scalable and event-driven execution.",
-    stack: ["AWS Lambda", "TypeScript", "Serverless"],
-    live: null,
-    github: "https://github.com/Bavi2002/AWS-Lambda",
-    thumb: "/thumbnails/1.png",
-    accent: "#FFD180",
-  },
+];
+
+const CATEGORIES: Array<"All" | ProjectCategory> = [
+  "All",
+  "Java & Backend",
+  "Full-Stack",
+  "Cloud & AWS",
+  "AI & Research",
 ];
 
 function ProjectCard({ p }: { p: Project }) {
   return (
     <div className="group relative rounded-2xl p-[1px] transition-all duration-300 hover:scale-[1.02] active:scale-[0.99]">
-
       {/* Gradient border */}
       <div
         className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition duration-500"
@@ -218,16 +146,22 @@ function ProjectCard({ p }: { p: Project }) {
         <div>
           {/* Top bar */}
           <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-ink/5">
-            <span className="text-xs font-mono text-muted">#{p.num}</span>
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-xs font-mono text-muted">#{p.num}</span>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-warm/70 text-ink/70 truncate">
+                {p.category}
+              </span>
+            </div>
 
-            <div className="flex gap-2">
+            <div className="flex gap-2 flex-shrink-0">
               {p.live && (
                 <a
                   href={p.live}
                   target="_blank"
                   rel="noreferrer"
                   className="w-8 h-8 sm:w-7 sm:h-7 grid place-items-center rounded-full border border-ink/10 hover:bg-lime transition text-ink"
-                  aria-label={`Live demo for ${p.title}`}
+                  aria-label={`Live link for ${p.title}`}
+                  title="Open Live"
                 >
                   <svg
                     className="w-3.5 h-3.5"
@@ -249,6 +183,7 @@ function ProjectCard({ p }: { p: Project }) {
                   rel="noreferrer"
                   className="w-8 h-8 sm:w-7 sm:h-7 grid place-items-center rounded-full border border-ink/10 hover:bg-ink hover:text-white transition text-ink"
                   aria-label={`GitHub repository for ${p.title}`}
+                  title="View GitHub"
                 >
                   <svg
                     className="w-3.5 h-3.5"
@@ -304,10 +239,21 @@ function ProjectCard({ p }: { p: Project }) {
 const PROJECTS_PER_PAGE = 6;
 
 export default function Projects() {
+  const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>("All");
   const [visibleCount, setVisibleCount] = useState(PROJECTS_PER_PAGE);
 
-  const visibleProjects = projects.slice(0, visibleCount);
-  const hasMore = visibleCount < projects.length;
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === "All") return projects;
+    return projects.filter((p) => p.category === activeCategory);
+  }, [activeCategory]);
+
+  const visibleProjects = filteredProjects.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredProjects.length;
+
+  const handleCategoryChange = (cat: "All" | ProjectCategory) => {
+    setActiveCategory(cat);
+    setVisibleCount(PROJECTS_PER_PAGE);
+  };
 
   const handleShowMore = () => {
     setVisibleCount((prev) => prev + PROJECTS_PER_PAGE);
@@ -317,27 +263,48 @@ export default function Projects() {
     <section id="projects" className="py-20 sm:py-24 md:py-32 px-4 sm:px-6" style={{ background: "var(--warm)" }}>
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="items-end justify-between gap-4 mb-10 sm:mb-12 md:mb-16 flex-wrap">
-          <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8">
-            <span className="section-label">Projects</span>
-            <div className="h-px w-16 sm:w-24 bg-ink/10" />
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div>
+            <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
+              <span className="section-label">Projects</span>
+              <div className="h-px w-16 sm:w-24 bg-ink/10" />
+            </div>
+
+            <h2 className="font-sans font-bold text-ink text-3xl sm:text-4xl md:text-5xl tracking-tight leading-tight">
+              Selected Work<span className="text-lime">.</span>
+            </h2>
           </div>
 
-          <h2
-            className="font-sans font-bold text-ink text-3xl sm:text-4xl md:text-5xl tracking-tight leading-tight"
-          >
-            Selected Work<span className="text-lime">.</span>
-          </h2>
+          {/* Filter Pills */}
+          <div className="flex flex-wrap gap-2">
+            {CATEGORIES.map((cat) => {
+              const active = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => handleCategoryChange(cat)}
+                  className={`px-3.5 py-1.5 rounded-full font-mono text-xs font-bold transition-all cursor-pointer border ${
+                    active
+                      ? "bg-ink text-paper border-ink"
+                      : "bg-white/75 text-ink/75 border-ink/10 hover:border-ink/30 hover:text-ink"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Grid: 1 col on mobile, 2 cols on medium screen/tablet, 3 cols on desktop */}
+        {/* Grid: 1 col on mobile, 2 cols on tablet, 3 cols on desktop */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
-          {visibleProjects.map((p, idx) => (
-            <ProjectCard key={`${p.num}-${idx}`} p={p} />
+          {visibleProjects.map((p) => (
+            <ProjectCard key={p.num} p={p} />
           ))}
         </div>
 
-        {/* Show More Button (Only displayed if there are more projects) */}
+        {/* Show More Button */}
         {hasMore && (
           <div className="mt-10 sm:mt-12 md:mt-14 flex flex-col items-center justify-center gap-3">
             <button
@@ -346,7 +313,7 @@ export default function Projects() {
               className="mag-btn group cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 sm:px-8 sm:py-3.5 text-xs sm:text-sm"
               id="show-more-projects-btn"
             >
-              <span>Show More</span>
+              <span>See Other Projects</span>
               <svg
                 width="14"
                 height="14"
@@ -362,7 +329,7 @@ export default function Projects() {
               </svg>
             </button>
             <span className="text-xs font-mono text-muted">
-              Showing {visibleProjects.length} of {projects.length} projects
+              Showing {visibleProjects.length} of {filteredProjects.length} projects
             </span>
           </div>
         )}

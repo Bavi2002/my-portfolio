@@ -23,7 +23,7 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-32 px-6" >
+    <section id="experience" className="py-20 sm:py-24 lg:py-28 px-4 sm:px-6" >
       <div className="max-w-7xl mx-auto">
 
         <div className="flex items-center gap-4 mb-16 sr">

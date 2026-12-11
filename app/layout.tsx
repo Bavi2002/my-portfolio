@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Bavithran Sivanesan — Frontend Engineer",
-  description: "Detail-obsessed frontend engineer building pixel-perfect, ship-ready web applications with React.js and Next.js.",
+  title: "Bavithran Sivanesan — Full-Stack Software Engineer",
+  description:
+    "Full-Stack Software Engineer building scalable web platforms, SaaS products, and AI systems with React.js, Next.js, TypeScript, Java, Spring Boot, PostgreSQL, and AWS.",
   authors: [{ name: "Bavithran Sivanesan" }],
   openGraph: {
-    title: "Bavithran Sivanesan — Frontend Engineer",
-    description: "Building interfaces people love to use.",
-    url: "https://bavithran.dev",
+    title: "Bavithran Sivanesan — Full-Stack Software Engineer",
+    description: "Building scalable SaaS platforms, Java backends, and AI-powered products.",
   },
   other: {
     "google-adsense-account": "ca-pub-5370239646628306",
