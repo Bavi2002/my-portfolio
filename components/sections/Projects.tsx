@@ -96,7 +96,7 @@ const projects: Project[] = [
     desc: "Automated Tamil-language exam paper generation web application built to streamline structured question creation and export.",
     category: "Full-Stack",
     stack: ["TypeScript", "Next.js", "React", "Export"],
-    live: null,
+    live: "https://tamil-exam-studio.vercel.app/",
     github: "https://github.com/Bavi2002/tamil-exam-generator",
     accent: "#B3E5FC",
   },
